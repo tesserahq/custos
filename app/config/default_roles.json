@@ -51,6 +51,8 @@
 
       { "object": "custos.user", "action": "read" },
 
+      { "object": "custos.service_account", "action": "read" },
+
       { "object": "custos.permission_check", "action": "create" },
 
       { "object": "custos.binding", "action": "read" },

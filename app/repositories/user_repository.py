@@ -1,6 +1,6 @@
 from typing import List, Optional
 from uuid import UUID
-from sqlalchemy import or_
+from sqlalchemy import false, func, or_
 from sqlalchemy.orm import Session, Query
 from app.models.user import User
 from app.schemas.user import UserCreate, UserUpdate, UserOnboard
@@ -40,7 +40,8 @@ class UserRepository:
 
     def get_users_query(self, q: str | None = None) -> Query:
         """
-        Get a query object for users that can be used with pagination.
+        Get a query object for users (excluding service accounts) that can be
+        used with pagination. Mirrors Identies' ``/users`` listing.
 
         If q is provided, results are filtered by a case-insensitive "contains"
         match on first_name, last_name, or email.
@@ -48,7 +49,26 @@ class UserRepository:
         Returns:
             Query: SQLAlchemy query object for users.
         """
-        query = self.db.query(User)
+        return self._list_query(service_account=False, q=q)
+
+    def get_service_accounts_query(self, q: str | None = None) -> Query:
+        """
+        Get a query object for service accounts that can be used with pagination.
+        Mirrors Identies' ``/service-accounts`` listing.
+
+        If q is provided, results are filtered by a case-insensitive "contains"
+        match on first_name, last_name, or email.
+
+        Returns:
+            Query: SQLAlchemy query object for service accounts.
+        """
+        return self._list_query(service_account=True, q=q)
+
+    def _list_query(self, service_account: bool, q: str | None = None) -> Query:
+        # Users synced before the flag existed have no value; treat them as regular users.
+        query = self.db.query(User).filter(
+            func.coalesce(User.service_account, false()) == service_account
+        )
 
         q_normalized = (q or "").strip()
         if q_normalized:
