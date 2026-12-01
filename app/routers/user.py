@@ -22,7 +22,9 @@ def list_users(
     ),
 ) -> Page[User]:
     """
-    List all users with pagination.
+    List all users (excluding service accounts) with pagination.
+
+    Service accounts are listed by ``GET /service-accounts``.
 
     Returns a paginated response using fastapi-pagination.
     """
