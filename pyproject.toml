@@ -23,7 +23,6 @@ packages = [
 python = ">=3.14,<3.15"
 fastapi = "^0.163.2"
 python-dotenv = "^1.2.3"
-gunicorn = "26.2.0"
 faker = "40.54.0"
 sqlalchemy = "<2.2.0"
 sqlalchemy-json = "^0.7.0"
