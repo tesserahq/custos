@@ -342,5 +342,38 @@
       { "object": "looply.contact_interaction", "action": "update" },
       { "object": "looply.contact_interaction", "action": "delete" }
     ]
+  },
+  {
+    "name": "Vaulta Project Reader",
+    "identifier": "vaulta-project-reader",
+    "description": "Read asset metadata only in explicitly assigned project domains.",
+    "permissions": [
+      {
+        "object": "vaulta.asset",
+        "action": "read"
+      }
+    ]
+  },
+  {
+    "name": "Vaulta Personal Reader",
+    "identifier": "vaulta-personal-reader",
+    "description": "Read personal asset metadata only in explicitly assigned owner UUID domains.",
+    "permissions": [
+      {
+        "object": "vaulta.personal_asset",
+        "action": "read"
+      }
+    ]
+  },
+  {
+    "name": "Vaulta Legacy Reader",
+    "identifier": "vaulta-legacy-reader",
+    "description": "Explicit compatibility access to unclassified asset metadata; assign only to selected service identities/operators.",
+    "permissions": [
+      {
+        "object": "vaulta.legacy_asset",
+        "action": "read"
+      }
+    ]
   }
 ]
